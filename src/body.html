@@ -45,7 +45,17 @@
           <div class="arch-box" data-drag data-k="grab">
             <!--ARCH-->
           </div>
-          <button class="gapchip" type="button"><span class="dot" aria-hidden="true"></span> سن مفقود؟ <em>زراعة أو جسر</em></button>
+          <button class="gapchip" type="button" aria-pressed="false"><span class="dot" aria-hidden="true"></span> سن مفقود؟ <em>زراعة أو جسر</em></button>
+          <section class="plan" id="plan" aria-labelledby="plan-h">
+            <div class="plan-head">
+              <p class="plan-t" id="plan-h"><b id="pl-n">0</b> أسنان في الخطة</p>
+              <button class="plan-clear" id="pl-clear" type="button">امسح الخطة</button>
+            </div>
+            <ul class="plan-list" id="pl-list"></ul>
+            <pre class="plan-msg" id="pl-msg" dir="rtl">الرسالة هتتكتب هنا لوحدها أول ما تختار سن.</pre>
+            <a class="btn plan-cta" id="pl-cta" href="#" target="_blank" rel="noopener" aria-disabled="true">ابعت الخطة على واتساب</a>
+            <p class="plan-note">الرسالة بتتكتب بأسماء الأسنان والخدمة المرتبطة بكل سن. مفيش حاجة بتتبعت من غير ما تضغط.</p>
+          </section>
           <div class="card" id="card" aria-live="polite">
             <p class="ph"><b>لسه مفيش سن مختار</b>اضغط على أي سن في الخريطة، وهتلاقي اسمه والخدمة المرتبطة بيه هنا.</p>
             <div class="c-body" aria-hidden="true">
@@ -169,7 +179,7 @@
             <textarea id="i-note" name="note" placeholder="مثلاً: السن بيوجعني من يومين"></textarea>
           </div>
           <button class="btn" id="bsend" type="submit">افتح واتساب بالطلب</button>
-          <p class="f-note">الطلب بيتكتب في رسالة واتساب على رقم المركز. الصفحة نفسها مبتخزّنش ولا بتبعت حاجة.</p>
+          <p class="f-note">الطلب بيتكتب في رسالة واتساب على رقم المركز. اختيارك بيتحفظ على جهازك انت بس، ومفيش حاجة بتتبعت لأي سيرفر. <button class="f-clear" id="pl-clear2" type="button">امسح المحفوظ</button></p>
           <div class="done" id="done" role="status" aria-live="polite">
             <b>الرسالة اتجهّزت.</b>
             <span>فتحنا واتساب في تاب جديد بالطلب مكتوب. لو مفتحش، <a id="done-link" href="https://wa.me/201223000097" target="_blank" rel="noopener">اضغط هنا</a>.</span>
