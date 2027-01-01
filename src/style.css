@@ -236,7 +236,7 @@ form{display:grid;gap:13px}
 @media(min-width:860px){
   :root{--gut:34px}
   .hero{padding:52px 0 16px}
-  .hero .wrap{grid-template-columns:1fr .95fr;grid-template-areas:"top arch" "bot arch";column-gap:52px;align-items:start}
+  .hero .wrap{grid-template-columns:1fr .95fr;grid-template-areas:"top arch" "bot arch";grid-template-rows:auto 1fr;column-gap:52px;align-items:start;align-content:start}
   .hero-top{grid-area:top}
   .hero-arch{grid-area:arch;position:relative}
   .hero-bot{grid-area:bot;align-self:start;padding-top:26px}
