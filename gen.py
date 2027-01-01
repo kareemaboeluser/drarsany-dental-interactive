@@ -81,7 +81,7 @@ for name,key,w,h,kind,deg,x,y in teeth:
     e=edge_path(w,h,kind)
     hit_h=h+46
     parts.append(
-      f'<g class="t" tabindex="0" role="button" aria-pressed="false" data-key="{key}" '
+      f'<g class="t" tabindex="0" role="button" aria-pressed="false" data-key="{key}" data-k="pick" '
       f'data-label="{html.escape(name)}" aria-label="{html.escape(name)}" '
       f'transform="translate({x:.2f} {y:.2f}) rotate({deg:.2f})">'
       f'<rect class="hit" x="{-w/2-0.9:.1f}" y="{-h/2-4:.1f}" width="{w+1.8:.1f}" height="{hit_h:.1f}" rx="4"/>'

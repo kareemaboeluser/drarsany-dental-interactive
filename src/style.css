@@ -68,8 +68,8 @@ button{font:inherit;color:inherit}
 .cur[data-k="grab"] span{opacity:1;color:var(--teal)}
 .cur[data-k="pick"]{width:46px;height:46px;margin:-23px 0 0 -23px;border-color:rgba(11,90,80,.6)}
 .cur[data-k="pick"] span{opacity:1;color:var(--teal)}
-.cur[data-k="act"]{width:56px;height:56px;margin:-28px 0 0 -28px;background:var(--teal);border-color:var(--teal)}
-.cur[data-k="act"] span{opacity:1;color:var(--paper)}
+.cur[data-k="act"]{width:58px;height:58px;margin:-29px 0 0 -29px;background:rgba(245,241,232,.94);border-color:var(--teal);border-width:1.5px}
+.cur[data-k="act"] span{opacity:1;color:var(--teal)}
 html[data-fine="1"] .cur{display:flex}
 
 /* ---------- light ---------- */
