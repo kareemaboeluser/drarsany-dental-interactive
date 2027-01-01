@@ -85,7 +85,7 @@ button{font:inherit;color:inherit}
 .cur[data-k="pick"] span{opacity:1;color:var(--teal)}
 .cur[data-k="act"]{width:56px;height:56px;margin:-28px 0 0 -28px;background:var(--teal);border-color:var(--teal)}
 .cur[data-k="act"] span{opacity:1;color:var(--paper)}
-@media(hover:hover) and (pointer:fine){.cur{display:flex}}
+html[data-fine="1"] .cur{display:flex}
 
 /* ---------- light ---------- */
 .light{position:fixed;left:0;top:0;width:820px;height:820px;margin:-410px 0 0 -410px;z-index:1;pointer-events:none;opacity:0;transition:opacity var(--t-3) var(--e-out);
@@ -553,6 +553,7 @@ form{display:grid;gap:13px}
   var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
   var root=d.style;
+  d.setAttribute('data-fine',fine?'1':'0');
   var WA='https://wa.me/201223000097?text=';
   var CSSV=getComputedStyle(d);
   var SPR={k:parseFloat(CSSV.getPropertyValue('--spring-k'))||190,

@@ -8,6 +8,7 @@
   var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
   var root=d.style;
+  d.setAttribute('data-fine',fine?'1':'0');
   var WA='https://wa.me/201223000097?text=';
   var CSSV=getComputedStyle(d);
   var SPR={k:parseFloat(CSSV.getPropertyValue('--spring-k'))||190,
