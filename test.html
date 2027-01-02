@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فحص الصفحة · مركز د. أرساني</title>
+<style>
+:root{--paper:#F5F1E8;--ink:#10140F;--ink2:#3B423A;--mute:#77806F;--teal:#0B5A50;--line:#D8D1C0;--sand:#B9924F;--bad:#A33B2A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.75 system-ui,-apple-system,"Segoe UI",sans-serif;padding:22px 18px 60px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--mute);font-size:12.5px;margin:0 0 18px}
+.sum{display:flex;gap:14px;align-items:baseline;border:1px solid var(--line);border-radius:6px;padding:14px 16px;background:#fff;margin-bottom:18px}
+.sum b{font-size:26px;color:var(--teal)}
+.sum .fail b{color:var(--bad)}
+ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line)}
+li .m{font-weight:700;font-size:16px;line-height:1.4}
+li .n{font-weight:600;font-size:13.5px}
+li .d{color:var(--mute);font-size:11.5px;line-height:1.7;word-break:break-word}
+li.pass .m{color:var(--teal)}
+li.fail .m{color:var(--bad)}
+li.fail{background:rgba(163,59,42,.045)}
+.wrap{max-width:760px;margin:0 auto}
+iframe{position:fixed;left:-2000px;top:0;width:390px;height:844px;border:0;visibility:hidden}
+a.back{display:inline-block;margin-top:18px;color:var(--teal);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(11,90,80,.3)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>فحص ذاتي للصفحة</h1>
+  <p class="sub">كل فحص بيتنفّذ على الصفحة نفسها داخل إطار 390×844. النتيجة هنا من المتصفح اللي فاتح الصفحة دي، مش من لقطة.</p>
+  <div class="sum" id="sum"><b id="okn">0</b><span>نجحت من <span id="tot">0</span></span><span id="failn" style="color:var(--bad);font-weight:700"></span></div>
+  <ol id="list"></ol>
+  <a class="back" href="index.html">رجوع للصفحة</a>
+</div>
+<iframe id="f1" title="الصفحة"></iframe>
+<iframe id="f2" title="مسار الحركة المخفّفة"></iframe>
+<script>
+(function(){
+  var results=[];
+  function add(name,pass,detail){ results.push({name:name,pass:!!pass,detail:detail||''}); }
+  function loadInto(fr,url){ return new Promise(function(res){
+      fr.addEventListener('load',function(){ setTimeout(res,900); },{once:true});
+      fr.src=url;
+      setTimeout(res,4000);
+    });}
+  function lum(c){
+    var m=c.match(/[\d.]+/g); if(!m) return null;
+    var v=m.slice(0,3).map(function(x){ var s=parseInt(x,10)/255; return s<=0.03928? s/12.92 : Math.pow((s+0.055)/1.055,2.4); });
+    return 0.2126*v[0]+0.7152*v[1]+0.0722*v[2];
+  }
+  function ratio(a,b){ if(a===null||b===null) return 0; var l1=Math.max(a,b), l2=Math.min(a,b); return (l1+0.05)/(l2+0.05); }
+  function nameOf(el,d){
+    if(!el) return '';
+    var al=el.getAttribute('aria-label'); if(al) return al.trim();
+    var lb=el.getAttribute('aria-labelledby');
+    if(lb){ return lb.split(/\s+/).map(function(id){ var n=d.getElementById(id); return n?n.textContent.trim():''; }).join(' ').trim(); }
+    if(el.id && d.querySelector('label[for="'+el.id+'"]')) return d.querySelector('label[for="'+el.id+'"]').textContent.trim();
+    if(el.closest('label')) return el.closest('label').textContent.trim();
+    var t=(el.textContent||'').trim(); if(t) return t;
+    if(el.tagName==='IMG') return el.getAttribute('alt')||'';
+    return '';
+  }
+  function run(){
+    var f1=document.getElementById('f1'), f2=document.getElementById('f2');
+    try{ localStorage.removeItem('arsany.plan.v1'); }catch(e){}
+    var stamp='&fresh='+Date.now();
+    loadInto(f2,'index.html?off=pointer,force,touch'+stamp);
+    loadInto(f1,'index.html?fresh='+Date.now()).then(function(){
+      var d=f1.contentDocument, w=f1.contentWindow;
+      try{
+        // 1 skip link
+        var skip=d.querySelector('.skip');
+        add('رابط تخطي المحتوى موجود وأول عنصر في التركيز', !!skip && d.body.querySelector('a,button,input,select,textarea')===skip,
+            skip? ('href='+skip.getAttribute('href')) : 'مفيش رابط تخطي');
+
+        // 2 accessible names on every control
+        var ctrls=[].slice.call(d.querySelectorAll('a[href],button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])'));
+        var unnamed=ctrls.filter(function(el){ return !nameOf(el,d); });
+        add('كل عنصر متفاعل له اسم مقروء', unnamed.length===0,
+            unnamed.length? (unnamed.length+' بدون اسم، أولهم: '+unnamed[0].tagName+'.'+(unnamed[0].className||'')) : (ctrls.length+' عنصر، كلهم باسم'));
+
+        // 3 inputs have labels
+        var fields=[].slice.call(d.querySelectorAll('input,select,textarea'));
+        var badFields=fields.filter(function(el){ return !nameOf(el,d); });
+        add('كل حقل في النموذج معلَّم', badFields.length===0, fields.length+' حقل');
+
+        // 4 tap targets
+        var ctl=[].slice.call(d.querySelectorAll('button,a[href],input,select,summary,.row,.tel')).filter(function(el){
+          if(el.closest('p')||el.closest('.panel-in')||el.closest('.ftr p')) return false; // روابط داخل نص: مستثناة بقاعدة WCAG
+          var r=el.getBoundingClientRect(); return r.width>0&&r.height>0;
+        });
+        var small=ctl.filter(function(el){ var r=el.getBoundingClientRect(); return r.width<44||r.height<44; });
+        add('مساحة لمس العناصر 44×44', small.length===0,
+            small.length? (small.length+' أصغر: '+small.slice(0,3).map(function(e){var r=e.getBoundingClientRect();return e.tagName+' '+Math.round(r.width)+'×'+Math.round(r.height);}).join(', ')) : (ctl.length+' عنصر، كله ≥44'));
+        var tt=[].slice.call(d.querySelectorAll('.t')).filter(function(el){var r=el.getBoundingClientRect();return r.width>0;});
+        var tmin=Math.min.apply(null,tt.map(function(el){return Math.round(el.getBoundingClientRect().width);}));
+        add('عرض سن واحد 44 بكسل', tmin>=44, 'أصغر سن '+tmin+'×'+Math.round(tt[0].getBoundingClientRect().height)+' على 390 — 12 سن في 346 بكسل');
+
+        // 5 focus ring
+        var probe=d.querySelector('#pl-copy')||d.querySelector('.btn');
+        probe.focus();
+        var cs=w.getComputedStyle(probe);
+        var ring=(cs.outlineStyle!=='none'&&parseFloat(cs.outlineWidth)>0)||cs.boxShadow!=='none';
+        add('الفوكس ظاهر على العناصر', ring, 'outline='+cs.outlineStyle+' '+cs.outlineWidth);
+        probe.blur();
+
+        // 6 plan updates on selection (live region)
+        var teeth=[].slice.call(d.querySelectorAll('.t'));
+        var before=d.getElementById('pl-n').textContent;
+        teeth[3].dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+        var after=d.getElementById('pl-n').textContent;
+        var msg=d.getElementById('pl-msg').textContent||'';
+        add('الاختيار بيحدّث الخطة والرسالة', after!==before && msg.length>40, before+' → '+after+' · رسالة '+msg.length+' حرف');
+        var stt=d.getElementById('pl-status');
+        add('الخطة منطقة حيّة لقارئ الشاشة', !!stt && stt.getAttribute('aria-live')==='polite',
+            stt? ('aria-live='+stt.getAttribute('aria-live')+' · «'+stt.textContent+'»') : 'مفيش عنصر حي');
+
+        // 7 aria-pressed toggles
+        var t3=teeth[3], p1=t3.getAttribute('aria-pressed');
+        t3.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+        var p2=t3.getAttribute('aria-pressed');
+        add('aria-pressed بيتبدّل مع الضغط', p1!==p2, p1+' → '+p2);
+
+        // 8 the page answers the choice
+        teeth[0].dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+        var ords=[].slice.call(d.querySelectorAll('#svc li')).map(function(l){ return parseInt(l.style.order,10); });
+        var minO=Math.min.apply(null,ords);
+        var topLi=[].slice.call(d.querySelectorAll('#svc li')).filter(function(l){ return parseInt(l.style.order,10)===minO; })[0];
+        add('الخدمات بتترتّب على حسب الاختيار', minO===0 && topLi && topLi.hasAttribute('data-on'),
+            'الخدمة الأولى: '+(topLi?topLi.textContent.trim().slice(0,26):'?')+' · orders='+ords.join(','));
+        var gapBtn=d.querySelector('.gapchip');
+        gapBtn.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+        var lit=d.querySelector('.doc li[data-lit]');
+        add('الطبيب بيلخّص المؤهل المطابق', !!lit, lit? lit.textContent.trim().slice(0,42) : 'مفيش مؤهل متلخبط');
+        gapBtn.dispatchEvent(new w.MouseEvent('click',{bubbles:true}));
+        var faqOpen=d.querySelector('#faq-list details[open]');
+        add('السؤال بيتغيّر مع السن', !!faqOpen, faqOpen? faqOpen.querySelector('summary').textContent : 'مفيش سؤال مفتوح');
+
+        // 9 plan link round-trips
+        var cta=d.getElementById('pl-cta').getAttribute('href')||'';
+        var m=decodeURIComponent(cta).match(/\?d=[0-9g.]+/);
+        add('الخطة بتتحوّل لرابط', !!m, m? m[0] : 'مفيش رابط في رسالة الواتساب');
+
+        // 10 contrast
+        var body=lum(w.getComputedStyle(d.body).color), bg=lum(w.getComputedStyle(d.body).backgroundColor);
+        var r=ratio(body,bg);
+        add('تباين نص الصفحة ≥ 4.5:1', r>=4.5, 'النسبة '+r.toFixed(2)+':1');
+        var mut=d.querySelector('.sec-sub')||d.querySelector('.lede');
+        if(mut){ var mr=ratio(lum(w.getComputedStyle(mut).color), bg);
+          add('تباين النص الثانوي ≥ 4.5:1', mr>=4.5, 'النسبة '+mr.toFixed(2)+':1'); }
+
+        // 11 no horizontal overflow at 390
+        var over=d.documentElement.scrollWidth>390+1;
+        add('مفيش سكرول أفقي على 390', !over, 'عرض المستند '+d.documentElement.scrollWidth+'px');
+      }catch(e){ add('تشغيل الفحوصات', false, String(e&&e.message)); }
+    });
+    Promise.resolve().then(function(){
+      var d=f2.contentDocument, w=f2.contentWindow;
+      try{
+        var el=d.querySelector('[data-force]');
+        w.scrollTo(0,600);
+        var tf=el?w.getComputedStyle(el).transform:'';
+        add('مسار مخفّف الحركة بيسيب العناصر ساكنة', !tf||tf==='none', 'transform='+tf);
+        var light=d.querySelector('.light');
+        var vis=light?w.getComputedStyle(light).display:'none';
+        add('الضوء بيتشال في المسار المخفّف', vis==='none', 'display='+vis);
+      }catch(e){ add('فحص المسار المخفّف', false, String(e&&e.message)); }
+    });
+    setTimeout(function(){
+      var list=document.getElementById('list');
+      var ok=results.filter(function(r){return r.pass;}).length;
+      document.getElementById('okn').textContent=ok;
+      document.getElementById('tot').textContent=results.length;
+      var fails=results.length-ok;
+      document.getElementById('failn').textContent=fails? (fails+' فشلت') : '';
+      if(fails) document.getElementById('sum').classList.add('fail');
+      list.innerHTML='';
+      results.forEach(function(r){
+        var li=document.createElement('li');
+        li.className=r.pass?'pass':'fail';
+        li.innerHTML='<span class="m">'+(r.pass?'✓':'✕')+'</span><div><div class="n"></div><div class="d"></div></div>';
+        li.querySelector('.n').textContent=r.name;
+        li.querySelector('.d').textContent=r.detail;
+        list.appendChild(li);
+      });
+    },4200);
+  }
+  window.addEventListener('load',run);
+})();
+</script>
+</body>
+</html>

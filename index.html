@@ -10,8 +10,14 @@
 <meta property="og:title" content="مركز د. أرساني عطا الله — تجميل وزراعة الأسنان">
 <meta property="og:description" content="اضغط على السن اللي بيشغلك، وهتلاقي الخدمة المرتبطة بيه.">
 <meta property="og:type" content="website">
-<link rel="preload" href="assets/fonts/reem.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/alm.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function(){var d=document.documentElement,n=navigator.connection||null,et=(n&&n.effectiveType)||'',sv=!!(n&&n.saveData);
+var slow=sv||/slow-2g|(^|-)2g/.test(et);
+if(slow){d.setAttribute('data-net','slow');}
+else{['assets/fonts/reem.woff2','assets/fonts/alm.woff2'].forEach(function(h){
+var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='';l.href=h;document.head.appendChild(l);});}
+if(((navigator.language||'ar').toLowerCase().indexOf('ar'))!==0)d.setAttribute('data-lang','en');})();
+</script>
 <style>
 /* ============ arsany interactive — phase 10 ============ */
 @font-face{font-family:Reem;src:url(assets/fonts/reem.woff2) format('woff2');font-weight:400 700;font-display:swap}
@@ -64,14 +70,14 @@ button{font:inherit;color:inherit}
 /* ---------- header ---------- */
 .hdr{position:sticky;top:0;z-index:40;background:rgba(245,241,232,.86);backdrop-filter:blur(9px);border-bottom:1px solid var(--line2)}
 .hdr .wrap{display:flex;align-items:center;gap:18px;height:62px}
-.brand{display:flex;align-items:baseline;gap:9px;text-decoration:none;margin-inline-end:auto}
+.brand{display:flex;align-items:center;min-height:44px;gap:9px;text-decoration:none;margin-inline-end:auto}
 .brand b{font-family:Reem,system-ui,sans-serif;font-weight:600;font-size:21px;letter-spacing:0;word-spacing:.06em}
 .brand i{font-style:normal;font-size:10.5px;color:var(--mute);letter-spacing:.06em}
 .nav{display:none;gap:22px;font-size:14px}
 .nav a{text-decoration:none;color:var(--ink2);padding:6px 0;position:relative}
 .nav a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:var(--teal);transform:scaleX(0);transform-origin:right;transition:transform var(--t-3) var(--e-out)}
 .nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
-.tel{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:13.5px;font-weight:700;letter-spacing:.02em;color:var(--teal);border:1px solid rgba(11,90,80,.28);padding:8px 13px;border-radius:40px;transition:background var(--t-2) var(--e-out),color var(--t-2) var(--e-out),border-color var(--t-2) var(--e-out)}
+.tel{display:inline-flex;align-items:center;min-height:44px;gap:8px;text-decoration:none;font-size:13.5px;font-weight:700;letter-spacing:.02em;color:var(--teal);border:1px solid rgba(11,90,80,.28);padding:8px 13px;border-radius:40px;transition:background var(--t-2) var(--e-out),color var(--t-2) var(--e-out),border-color var(--t-2) var(--e-out)}
 .tel:hover,.tel:focus-visible{background:var(--teal);color:var(--paper);border-color:var(--teal)}
 .tel svg{width:13px;height:13px;flex:none}
 @media(min-width:900px){.nav{display:flex}}
@@ -169,10 +175,10 @@ h1 em{font-style:normal;color:var(--teal)}
 .c-note{font-size:11px;color:var(--mute);margin-top:10px;line-height:1.7}
 
 /* ---------- scroll as force ---------- */
-[data-force]{transform:skewY(calc(var(--sv) * 1.5deg)) scaleY(calc(1 + var(--sv) * .014));transform-origin:right bottom;will-change:transform;transition:transform .08s linear}
-[data-drag] svg{transform:scaleY(calc(1 + var(--sv) * .022)) translateY(calc(var(--sv) * -5px));transition:transform .08s linear}
-.band img{transform:translate3d(0,calc(var(--sv) * 14px),0) scale(1.06)}
-[data-off~="force"] [data-force],[data-off~="force"] [data-drag] svg,[data-off~="force"] .band img{transform:none;transition:none}
+[data-force]{transform-origin:right bottom;will-change:transform}
+[data-drag] svg{will-change:transform}
+.band img{will-change:transform}
+[data-off~="force"] [data-force],[data-off~="force"] [data-drag] svg,[data-off~="force"] .band img{transform:none!important}
 
 /* ---------- sections ---------- */
 .sec{position:relative;z-index:2;padding:56px 0 0}
@@ -260,14 +266,14 @@ form{display:grid;gap:13px}
 .plan-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .plan-t{font-family:Reem,sans-serif;font-size:13.5px;font-weight:600;color:var(--ink2);word-spacing:.08em}
 .plan-t b{color:var(--teal);font-size:17px;margin-inline-end:5px}
-.plan-clear{background:none;border:0;color:var(--mute);font-size:11.5px;cursor:pointer;padding:4px 0;text-decoration:underline;text-underline-offset:4px;transition:color var(--t-1) var(--e-out)}
+.plan-clear{background:none;border:0;color:var(--mute);font-size:11.5px;cursor:pointer;min-height:44px;padding:10px 0;text-decoration:underline;text-underline-offset:4px;transition:color var(--t-1) var(--e-out)}
 .plan-clear:hover,.plan-clear:focus-visible{color:#A33B2A}
 .plan-list{list-style:none;margin:0;padding:0;display:grid;gap:0;max-height:126px;overflow:auto;overscroll-behavior:contain}
 .plan-list li{display:grid;grid-template-columns:1fr 40px;grid-template-areas:"n x" "s x";gap:0 8px;padding:8px 0;border-bottom:1px solid var(--line2);will-change:transform}
 .plan-list li:last-child{border-bottom:0}
 .plan-list b{grid-area:n;font-family:Reem,sans-serif;font-size:13.5px;font-weight:600;word-spacing:.08em;line-height:1.5}
 .plan-list span{grid-area:s;font-size:11.5px;color:var(--teal);font-weight:700}
-.pl-x{grid-area:x;align-self:center;width:36px;height:36px;border:1px solid var(--line);background:none;border-radius:50%;font-size:17px;line-height:1;color:var(--ink2);cursor:pointer;transition:background var(--t-1) var(--e-out),color var(--t-1) var(--e-out),border-color var(--t-1) var(--e-out)}
+.pl-x{grid-area:x;align-self:center;width:44px;height:44px;border:1px solid var(--line);background:none;border-radius:50%;font-size:17px;line-height:1;color:var(--ink2);cursor:pointer;transition:background var(--t-1) var(--e-out),color var(--t-1) var(--e-out),border-color var(--t-1) var(--e-out)}
 .pl-x:hover,.pl-x:focus-visible{background:rgba(163,59,42,.08);border-color:#A33B2A;color:#A33B2A}
 .pl-empty{display:block!important;font-size:12.5px;color:var(--mute);line-height:1.85;padding:10px 0;border-bottom:0!important}
 .plan-msg{margin:0;height:126px;overflow:auto;overscroll-behavior:contain;background:#F2EDDF;border:1px solid var(--line2);border-radius:3px;padding:10px 11px;font-family:Alm,system-ui,sans-serif;font-size:11.5px;line-height:1.95;color:var(--mute);white-space:pre-wrap;word-break:break-word;transition:background var(--t-2) var(--e-out),border-color var(--t-2) var(--e-out),color var(--t-2) var(--e-out)}
@@ -275,18 +281,68 @@ form{display:grid;gap:13px}
 .plan-cta{width:100%;justify-content:center}
 .plan-cta[aria-disabled="true"]{opacity:.42;pointer-events:none}
 .plan-note{font-size:10.5px;color:var(--mute);line-height:1.7}
-.f-clear{background:none;border:0;color:var(--teal);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;padding:0 0 0 2px;text-decoration:underline;text-underline-offset:4px}
+.f-clear{background:none;border:0;color:var(--teal);font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 0 0 2px;text-decoration:underline;text-underline-offset:4px}
 .gapchip[aria-pressed="true"]{background:rgba(185,146,79,.16);border-style:solid;border-color:var(--sand);color:#6F5326}
 
 /* ---------- returning visitor ---------- */
 .back{position:fixed;inset-inline:12px;bottom:12px;z-index:80;display:flex;flex-wrap:wrap;align-items:center;gap:9px;background:#10140F;color:#F5F1E8;border-radius:6px;padding:13px 15px;font-size:12.5px;line-height:1.7;box-shadow:0 18px 44px -18px rgba(0,0,0,.65);opacity:0;transform:translateY(18px);transition:opacity var(--t-3) var(--e-out),transform var(--t-3) var(--e-out)}
 .back[data-in]{opacity:1;transform:none}
 .back span{flex:1 1 100%}
-.back button{background:none;border:1px solid rgba(245,241,232,.38);color:#F5F1E8;border-radius:30px;padding:8px 15px;font-size:12px;font-weight:700;cursor:pointer;min-height:38px;transition:background var(--t-1) var(--e-out),border-color var(--t-1) var(--e-out)}
+.back button{background:none;border:1px solid rgba(245,241,232,.38);color:#F5F1E8;border-radius:30px;padding:8px 15px;font-size:12px;font-weight:700;cursor:pointer;min-height:44px;transition:background var(--t-1) var(--e-out),border-color var(--t-1) var(--e-out)}
 .back button:hover,.back button:focus-visible{background:rgba(245,241,232,.14)}
 .back-cl{border-color:rgba(245,241,232,.2);color:rgba(245,241,232,.74);font-weight:400}
 @media(min-width:640px){.back{inset-inline:auto;right:24px;max-width:430px}}
 @media(min-width:860px){.plan-msg{height:112px}}
+
+
+/* ---------- 9. doctor view from the link ---------- */
+.docbar{display:none;background:var(--teal);color:var(--paper);position:relative;z-index:3}
+html[data-doc="1"] .docbar{display:block}
+.docbar .wrap{padding:13px 0 14px}
+.db-t{font-family:Reem,sans-serif;font-size:14.5px;font-weight:600;word-spacing:.08em;line-height:1.5}
+.db-t b{color:#F0D9A8}
+.db-s{font-size:12px;color:rgba(245,241,232,.86);margin-top:4px;line-height:1.8}
+html[data-doc="1"] .arch-sec{display:flex;flex-direction:column}
+html[data-doc="1"] .plan{margin:14px var(--gut) 0;border-color:rgba(11,90,80,.35);max-width:calc(var(--maxw) - var(--gut)*2);margin-inline:auto}
+html[data-doc="1"] .plan-note{display:none}
+
+/* ---------- 10. the whole page answers the choice ---------- */
+.svc{display:flex;flex-direction:column}
+.svc li{transition:background var(--t-2) var(--e-out)}
+.svc li[data-on]{background:rgba(11,90,80,.05)}
+.svc li[data-on] .sn,.svc li[data-on] button{color:var(--teal)}
+.doc li{transition:background var(--t-2) var(--e-out)}
+.doc li[data-lit]{background:rgba(185,146,79,.13)}
+.doc li[data-lit] span{color:var(--ink)}
+.faq{display:flex;flex-direction:column;margin-top:18px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);order:50}
+.faq details[data-on]{order:0}
+.faq summary{list-style:none;cursor:pointer;padding:14px 2px;font-family:Reem,sans-serif;font-size:15.5px;font-weight:600;display:flex;align-items:center;gap:10px;min-height:54px;word-spacing:.08em;transition:color var(--t-1) var(--e-out)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-inline-start:auto;color:var(--mute);font-size:19px;line-height:1;transition:transform var(--t-2) var(--e-out)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details[data-on] summary{color:var(--teal)}
+.faq details p{font-size:13px;line-height:1.9;color:var(--ink2);padding:0 2px 16px;max-width:58ch}
+
+/* plan actions */
+.plan-acts{display:grid;gap:8px}
+.plan-copy{min-height:44px;font-size:12.5px;justify-content:center}
+.plan-copy[data-copied]{border-color:var(--teal);color:var(--teal);background:rgba(11,90,80,.06)}
+
+/* ---------- 11. the page knows the device ---------- */
+.env{font-size:10.5px;color:var(--mute);line-height:1.8;margin-bottom:9px}
+.env b{color:var(--ink2);font-weight:700}
+html[data-net="slow"] .band img{display:none}
+html[data-net="slow"] .band{background:#22302C;min-height:150px}
+html[data-net="slow"] body::before{display:none}
+html[data-net="slow"] .light,html[data-net="slow"] .band .glow{display:none}
+html[data-net="slow"] body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+@media(max-width:859px){
+  html[data-net="slow"] .hero .wrap{display:flex;flex-direction:column}
+  html[data-net="slow"] .hero-arch{order:-1}
+}
+.enlead{display:none;border:1px solid var(--line);background:var(--paper2);border-radius:4px;padding:12px 14px;margin:12px 0 0;font-size:12.5px;line-height:1.8;direction:ltr;text-align:left;color:var(--ink2)}
+html[data-lang="en"] .enlead{display:block}
 
 /* ---------- desktop ---------- */
 @media(min-width:860px){
@@ -316,7 +372,7 @@ form{display:grid;gap:13px}
   .arch-box svg{max-height:44vh}
   .acts{display:grid;grid-template-columns:1fr;gap:6px}
   .acts .btn{width:100%}
-  .acts .btn.ghost{background:none;border-color:transparent;min-height:42px;color:var(--teal);text-decoration:underline;text-underline-offset:5px;padding:0;justify-content:center}
+  .acts .btn.ghost{background:none;border-color:transparent;min-height:44px;color:var(--teal);text-decoration:underline;text-underline-offset:5px;padding:0;justify-content:center}
 }
 
 /* reduced motion */
@@ -328,6 +384,7 @@ form{display:grid;gap:13px}
 </style>
 </head>
 <body>
+<a class="skip" href="#top">تخطَّ إلى المحتوى</a>
 <div class="strip">نسخة تجريبية غير رسمية</div>
 <div class="light" aria-hidden="true"></div>
 <div class="cur" aria-hidden="true"><span></span></div>
@@ -349,10 +406,17 @@ form{display:grid;gap:13px}
 </header>
 
 <main id="top">
+  <div class="docbar" id="docbar" hidden>
+    <div class="wrap">
+      <p class="db-t"><b>عرض الطبيب</b> · الخطة وصلت من رابط المريض</p>
+      <p class="db-s" id="db-sum"></p>
+    </div>
+  </div>
   <section class="hero" aria-labelledby="h1">
     <div class="wrap">
       <div class="hero-top">
         <p class="kick">مركز د. أرساني عطا الله · أسنان</p>
+        <p class="enlead" dir="ltr" lang="en">A demo page for a dental clinic in Egypt. The arch is the map: tap a tooth to see its service, build a plan, and send it to the clinic on WhatsApp.</p>
         <h1 id="h1">اضغط على السن <em>اللي بيشغلك</em>.</h1>
       </div>
       <div class="hero-bot">
@@ -394,12 +458,16 @@ form{display:grid;gap:13px}
           <button class="gapchip" type="button" aria-pressed="false" data-k="act" data-klabel="زراعة"><span class="dot" aria-hidden="true"></span> سن مفقود؟ <em>زراعة أو جسر</em></button>
           <section class="plan" id="plan" aria-labelledby="plan-h">
             <div class="plan-head">
-              <p class="plan-t" id="plan-h"><b id="pl-n">0</b> أسنان في الخطة</p>
+              <p class="plan-t" id="plan-h"><b id="pl-n">0</b> <span id="pl-label">أسنان في الخطة</span></p>
               <button class="plan-clear" id="pl-clear" type="button">امسح الخطة</button>
             </div>
             <ul class="plan-list" id="pl-list"></ul>
+            <p class="sr" id="pl-status" role="status" aria-live="polite"></p>
             <pre class="plan-msg" id="pl-msg" dir="rtl">الرسالة هتتكتب هنا لوحدها أول ما تختار سن.</pre>
-            <a class="btn plan-cta" id="pl-cta" href="#" target="_blank" rel="noopener" aria-disabled="true">ابعت الخطة على واتساب</a>
+            <div class="plan-acts">
+              <a class="btn plan-cta" id="pl-cta" href="#" target="_blank" rel="noopener" aria-disabled="true">ابعت الخطة على واتساب</a>
+              <button class="btn ghost plan-copy" id="pl-copy" type="button">انسخ رابط الخطة</button>
+            </div>
             <p class="plan-note">الرسالة بتتكتب بأسماء الأسنان والخدمة المرتبطة بكل سن. مفيش حاجة بتتبعت من غير ما تضغط.</p>
           </section>
           <div class="card" id="card" aria-live="polite">
@@ -428,33 +496,51 @@ form{display:grid;gap:13px}
         <p class="sec-sub">كل خدمة يعدّدها المركز على موقعه، بوصفها المنشور، من غير زيادة. اضغط أي خدمة تفتح سطرها في مكانه.</p>
       </div>
       <ul class="svc" id="svc">
-        <li><button aria-expanded="false"><span class="sn">01</span><span class="st">ابتسامة هوليوود والفينير</span><span class="plus" aria-hidden="true"></span></button>
+        <li data-k="v"><button aria-expanded="false"><span class="sn">01</span><span class="st">ابتسامة هوليوود والفينير</span><span class="plus" aria-hidden="true"></span></button>
           <div class="panel"><div class="panel-in">تصميم تجميلي للأسنان بيجمع بين التناسق والجمال والدقة الطبية، باستخدام تقنيات التجميل الرقمي اللي بيذكرها المركز. <a href="https://wa.me/201223000097" target="_blank" rel="noopener">اسأل عن الفينير على واتساب</a></div></div></li>
-        <li><button aria-expanded="false"><span class="sn">02</span><span class="st">زراعة الأسنان</span><span class="plus" aria-hidden="true"></span></button>
+        <li data-k="g"><button aria-expanded="false"><span class="sn">02</span><span class="st">زراعة الأسنان</span><span class="plus" aria-hidden="true"></span></button>
           <div class="panel"><div class="panel-in">زراعة رقمية ثلاثية الأبعاد لتخطيط دقيق وتركيب آمن، مع تعويضات ما بعد الزراعة واستعاضة الحالات المعقدة. <a href="https://wa.me/201223000097" target="_blank" rel="noopener">اسأل عن الزراعة</a></div></div></li>
         <li><button aria-expanded="false"><span class="sn">03</span><span class="st">تقويم الأسنان</span><span class="plus" aria-hidden="true"></span></button>
           <div class="panel"><div class="panel-in">التقويم ضمن قائمة خدمات المركز المنشورة. خطة التقويم بتتحدد بعد الفحص والتشخيص. <a href="https://wa.me/201223000097" target="_blank" rel="noopener">اسأل عن التقويم</a></div></div></li>
-        <li><button aria-expanded="false"><span class="sn">04</span><span class="st">علاج جذور الأسنان وحشو العصب</span><span class="plus" aria-hidden="true"></span></button>
+        <li data-k="e"><button aria-expanded="false"><span class="sn">04</span><span class="st">علاج جذور الأسنان وحشو العصب</span><span class="plus" aria-hidden="true"></span></button>
           <div class="panel"><div class="panel-in">علاج الجذور وحشو العصب، من الخدمات اللي بيعدّدها المركز على موقعه. <a href="https://wa.me/201223000097" target="_blank" rel="noopener">اسأل عن علاج الجذور</a></div></div></li>
-        <li><button aria-expanded="false"><span class="sn">05</span><span class="st">التركيبات الثابتة والجسور</span><span class="plus" aria-hidden="true"></span></button>
+        <li data-k="g"><button aria-expanded="false"><span class="sn">05</span><span class="st">التركيبات الثابتة والجسور</span><span class="plus" aria-hidden="true"></span></button>
           <div class="panel"><div class="panel-in">تركيبات الأسنان الثابتة والجسور لتعويض الأسنان المفقودة، ونوع التركيبة بيتحدد بعد الفحص. <a href="https://wa.me/201223000097" target="_blank" rel="noopener">اسأل عن التركيبات</a></div></div></li>
         <li><button aria-expanded="false"><span class="sn">06</span><span class="st">طب أسنان الأطفال</span><span class="plus" aria-hidden="true"></span></button>
           <div class="panel"><div class="panel-in">قسم لطب أسنان الأطفال داخل المركز. <a href="https://wa.me/201223000097" target="_blank" rel="noopener">اسأل عن مواعيد الأطفال</a></div></div></li>
         <li><button aria-expanded="false"><span class="sn">07</span><span class="st">تبييض الأسنان بالليزر</span><span class="plus" aria-hidden="true"></span></button>
           <div class="panel"><div class="panel-in">تبييض الأسنان بالليزر زي ما بيعدّه المركز في خدماته. <a href="https://wa.me/201223000097" target="_blank" rel="noopener">اسأل عن التبييض</a></div></div></li>
-        <li><button aria-expanded="false"><span class="sn">08</span><span class="st">الحشوات التجميلية</span><span class="plus" aria-hidden="true"></span></button>
+        <li data-k="f"><button aria-expanded="false"><span class="sn">08</span><span class="st">الحشوات التجميلية</span><span class="plus" aria-hidden="true"></span></button>
           <div class="panel"><div class="panel-in">حشوات تجميلية بتتختار بحسب الحالة بعد الكشف. <a href="https://wa.me/201223000097" target="_blank" rel="noopener">اسأل عن الحشوات</a></div></div></li>
       </ul>
     </div>
   </section>
 
+
+  <section class="sec" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="n">04</span>
+        <h2 class="big" id="faq-h" data-force>أسئلة بتتغيّر مع اختيارك</h2>
+        <p class="sec-sub">السؤال اللي فوق هو سؤال السن اللي اخترته. مفيش سعر ولا مدة مواعيد منشورة على موقع المركز، فمفيش وعد بيها هنا.</p>
+      </div>
+      <div class="faq" id="faq-list">
+        <details data-k="v"><summary>الفينير بياخد كام زيارة؟</summary><p>المركز بيقول إن التصميم بيتم بتقنيات التجميل الرقمي، وعدد الزيارات بيتحدد بعد الكشف والتشخيص. مفيش رقم منشور، ومش هنخترع واحد.</p></details>
+        <details data-k="f"><summary>الحشوة التجميلية بتفضل قد إيه؟</summary><p>بيتحدد بحسب الحالة نفسها. الحشوة بتتختار بعد الكشف، ومفيش مدة مضمونة من غير فحص.</p></details>
+        <details data-k="e"><summary>علاج الجذور بياخد كام جلسة؟</summary><p>المركز بيعدّد الخدمة من غير عدد جلسات. العدد بيتحدد بعد الأشعة والكشف.</p></details>
+        <details data-k="g"><summary>الزراعة بتاخد قد إيه من التركيب للتركيبة؟</summary><p>الزراعة الرقمية ثلاثية الأبعاد بتتخطط قبل الجراحة، والمدة بتتحدد بعد التخطيط والكشف.</p></details>
+        <details data-k=""><summary>الكشف بكام؟</summary><p>السعر مش منشور على موقع المركز. الأنسب تسأل على واتساب أو بالتليفون على 0122 300 0097.</p></details>
+      </div>
+    </div>
+  </section>
+
   <figure class="band">
-    <img src="assets/img/op.webp" width="1280" height="720" alt="" loading="lazy" decoding="async" data-par data-k="14">
+    <img id="bandimg" src="assets/img/op.webp" width="1280" height="720" alt="" loading="lazy" decoding="async" data-par data-k="14">
     <div class="veil" aria-hidden="true"></div>
     <div class="glow" aria-hidden="true"></div>
     <figcaption class="cap"><div class="wrap">
-      <p data-force>زراعة رقمية وتخطيط جراحي بتقنيات رقمية.</p>
-      <span>زي ما هو منشور على موقع المركز · الصورة من Pexels بترخيص حر</span>
+      <p data-force id="bandcap">زراعة رقمية وتخطيط جراحي بتقنيات رقمية.</p>
+      <span id="bandcredit">زي ما هو منشور على موقع المركز · الصورة من Pexels بترخيص حر</span>
     </div></figcaption>
   </figure>
 
@@ -469,9 +555,9 @@ form{display:grid;gap:13px}
           <h3>د. أرساني عطا الله</h3>
           <p class="role">أخصائي تجميل وزراعة الأسنان</p>
           <ul>
-            <li><b>01</b><span>دبلوم متقدم في زراعة الأسنان من جامعة جوته، فرانكفورت، ألمانيا.</span></li>
-            <li><b>02</b><span>عضو الجمعية الألمانية لزراعة الأسنان (DGOI).</span></li>
-            <li><b>03</b><span>تخطيط جراحي وتصميم تجميلي بتقنيات رقمية.</span></li>
+            <li data-cred="implant"><b>01</b><span>دبلوم متقدم في زراعة الأسنان من جامعة جوته، فرانكفورت، ألمانيا.</span></li>
+            <li data-cred="implant"><b>02</b><span>عضو الجمعية الألمانية لزراعة الأسنان (DGOI).</span></li>
+            <li data-cred="digital"><b>03</b><span>تخطيط جراحي وتصميم تجميلي بتقنيات رقمية.</span></li>
           </ul>
         </div>
         <div class="monogram" aria-hidden="true"><span>AA</span><small>ARSANY ATALLAH</small></div>
@@ -538,6 +624,7 @@ form{display:grid;gap:13px}
 
 <footer class="ftr">
   <div class="wrap">
+    <p class="env" id="env" aria-live="polite"></p>
     <p>موقع تجريبي غير رسمي أُعدّ لعرض تصميم، وليس الموقع الرسمي للمركز. النصوص منشورة على موقع المركز، والصورة من Pexels بترخيص حر. <a href="https://drarsany.com" target="_blank" rel="noopener">الموقع الرسمي</a></p>
   </div>
 </footer>
@@ -584,6 +671,16 @@ form{display:grid;gap:13px}
     P.idle=0; start();
   }
 
+  var forceEls=[].slice.call(document.querySelectorAll('[data-force]')),
+      archSvg=document.querySelector('[data-drag] svg'),
+      bandImg=document.querySelector('.band img'),
+      lastSv=99;
+  function paintForce(s){
+    var i,sk='skewY('+(s*1.5).toFixed(3)+'deg) scaleY('+(1+s*0.014).toFixed(4)+')';
+    for(i=0;i<forceEls.length;i++) forceEls[i].style.transform=sk;
+    if(archSvg) archSvg.style.transform='scaleY('+(1+s*0.022).toFixed(4)+') translateY('+(s*-5).toFixed(2)+'px)';
+    if(bandImg) bandImg.style.transform='translate3d(0,'+(s*14).toFixed(2)+'px,0) scale(1.06)';
+  }
   var raf=0, tickN=0;
   function tick(t){
     raf=0;
@@ -596,8 +693,6 @@ form{display:grid;gap:13px}
         el2.style.transform='translate3d('+(P.x+bx).toFixed(1)+'px,'+(P.y+by).toFixed(1)+'px,0)'; } }
       P.px=Math.max(-1,Math.min(1,(P.x/innerWidth-0.5)*2));
       P.py=Math.max(-1,Math.min(1,(P.y/innerHeight-0.5)*2));
-      root.setProperty('--px',P.px.toFixed(3));
-      root.setProperty('--py',P.py.toFixed(3));
       if(cur){
         cur.style.transform='translate3d('+P.x.toFixed(1)+'px,'+P.y.toFixed(1)+'px,0)';
       }
@@ -616,19 +711,19 @@ form{display:grid;gap:13px}
         el.style.transform='translate3d('+(P.px*k*-1).toFixed(2)+'px,'+(P.py*k*-1).toFixed(2)+'px,0)';
       }
     }
-    /* scroll velocity -> force, with settle */
+    /* scroll velocity -> force, with settle (written straight to the few elements) */
     var target=0;
     if(forceOn){
       var moving=Math.abs(sv)>0.02;
       if(!moving){ sv*=0.90; if(Math.abs(sv)<0.01) sv=0; }
       target=sv;
-      root.setProperty('--sv',target.toFixed(4));
+      if(target!==lastSv){ lastSv=target; paintForce(target); }
     }
     /* keep the loop alive only while something moves */
     var active=(light&&(Math.abs(P.tx-P.x)>0.3||Math.abs(P.ty-P.y)>0.3||Math.abs(P.vx)>0.2||Math.abs(P.vy)>0.2))||Math.abs(sv)>0.005;
     tickN++;
     if(active||tickN%30===0&&false){ if(!raf) raf=requestAnimationFrame(tick); }
-    else { P.idle++; if(P.idle<400){ if(!raf) raf=requestAnimationFrame(tick);} }
+    else { P.idle++; if(P.idle<60){ if(!raf) raf=requestAnimationFrame(tick);} }
   }
 
   if(light){ addEventListener('pointermove',onMove,{passive:true}); }
@@ -694,11 +789,14 @@ form{display:grid;gap:13px}
     if(tel) L.push('الموبايل: '+tel);
     if(note) L.push('ملاحظة: '+note);
     L.push('ممكن أعرف أقرب ميعاد كشف؟');
+    if(picked.length) L.push('خطة الأسنان: '+encodeLink());
     return L.join('\n');
   }
 
   function render(){
     var n=picked.length, msg=buildMsg();
+    var st=document.getElementById('pl-status');
+    if(st){ st.textContent = n ? ('الخطة فيها '+n+(n===1?' سن':' أسنان')+': '+picked.map(function(p){return p.label;}).join('، ')) : 'الخطة فاضية.'; }
     if(plN) plN.textContent=n;
     if(planEl){ if(n) planEl.setAttribute('data-has',''); else planEl.removeAttribute('data-has'); }
     if(plList){
@@ -723,6 +821,8 @@ form{display:grid;gap:13px}
     var href=WA+encodeURIComponent(msg);
     if(plCta){ if(n){ plCta.href=href; plCta.removeAttribute('aria-disabled'); } else { plCta.href='#'; plCta.setAttribute('aria-disabled','true'); } }
     if(cCTA&&n) cCTA.href=href;
+    if(docMode&&dbSum) dbSum.textContent=docSummary();
+    applyFocus();
     save();
   }
 
@@ -757,6 +857,7 @@ form{display:grid;gap:13px}
   /* ---- the page remembers ---- */
   var saveT=0;
   function save(){
+    if(docMode) return;
     clearTimeout(saveT);
     saveT=setTimeout(function(){
       try{
@@ -928,8 +1029,144 @@ form{display:grid;gap:13px}
     });
   }
 
+  /* ---------- 9. the plan becomes a link, and the doctor opens it ---------- */
+  var plLabel=document.getElementById('pl-label'), plCopy=document.getElementById('pl-copy'),
+      docbar=document.getElementById('docbar'), dbSum=document.getElementById('db-sum');
+  var docMode=false;
+
+  function toothIndex(id){
+    var ts=document.querySelectorAll('.t');
+    for(var i=0;i<ts.length;i++){ if(ts[i].getAttribute('data-label')===id) return i; }
+    return -1;
+  }
+  function encodeLink(){
+    var parts=[];
+    picked.forEach(function(p){
+      if(p.id==='gap') parts.push('g');
+      else { var i=toothIndex(p.id); if(i>-1) parts.push(String(i)); }
+    });
+    return location.origin+location.pathname+'?d='+parts.join('.');
+  }
+  function parseLink(){
+    var q=null;
+    try{ q=new URLSearchParams(location.search).get('d'); }catch(_){ return null; }
+    if(!q) return null;
+    var out=[], ts=document.querySelectorAll('.t');
+    q.split(/[.\-,_]/).forEach(function(tok){
+      if(tok==='g'||tok==='G'){ out.push({id:'gap',label:'سن مفقود',key:'g'}); return; }
+      var i=parseInt(tok,10);
+      if(!isNaN(i)&&ts[i]){ var el=ts[i];
+        out.push({id:el.getAttribute('data-label'),label:el.getAttribute('data-label'),key:el.getAttribute('data-key')}); }
+    });
+    return out.length?out:null;
+  }
+  function docSummary(){
+    if(!picked.length) return 'الرابط مفيهوش أسنان.';
+    return picked.map(function(p){ return p.label+' — '+svcOf(p.key); }).join(' · ');
+  }
+  function applyDoc(list){
+    docMode=true;
+    d.setAttribute('data-doc','1');
+    list.forEach(function(p){
+      if(idx(p.id)>-1) return;
+      picked.push(p);
+      if(p.id==='gap'){ if(gapBtn) gapBtn.setAttribute('aria-pressed','true'); }
+      else { var el=toothEl(p.id); if(el) el.setAttribute('aria-pressed','true'); }
+    });
+    if(docbar) docbar.hidden=false;
+    if(plLabel) plLabel.textContent='أسنان في خطة المريض';
+    var hero=document.querySelector('.hero');
+    if(planEl&&hero&&hero.parentNode) hero.parentNode.insertBefore(planEl,hero);
+  }
+  if(plCopy){
+    plCopy.addEventListener('click',function(){
+      var link=encodeLink();
+      function done(){
+        plCopy.setAttribute('data-copied',''); plCopy.textContent='اتنسخ ✓';
+        setTimeout(function(){ plCopy.removeAttribute('data-copied'); plCopy.textContent='انسخ رابط الخطة'; },2400);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(link).then(done,function(){ done(); }); }
+      else { try{ var t=document.createElement('textarea'); t.value=link; t.style.position='fixed'; t.style.opacity='0';
+        document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); }catch(_){ done(); } }
+    });
+  }
+
+  /* ---------- 10. the whole page answers the choice ---------- */
+  var svcLis=[].slice.call(document.querySelectorAll('#svc li')),
+      creds=[].slice.call(document.querySelectorAll('.doc li[data-cred]')),
+      faqItems=[].slice.call(document.querySelectorAll('#faq-list details')),
+      bandEl=document.getElementById('bandimg'),
+      bandCap=document.getElementById('bandcap'),
+      bandCredit=document.getElementById('bandcredit');
+  var BANDS={
+    v:{src:'assets/img/op-smile.webp',cap:'فينير وتصميم ابتسامة بتقنيات رقمية.',credit:'الصورة من Pexels · Faisal Ghaffar · ترخيص حر'},
+    g:{src:'assets/img/op-clinic.webp',cap:'زراعة رقمية وتخطيط جراحي بتقنيات رقمية.',credit:'الصورة من Pexels · Daniel Frank · ترخيص حر'},
+    f:{src:'assets/img/op.webp',cap:'حشوات تجميلية بتتختار بحسب الحالة بعد الكشف.',credit:'الصورة من Pexels · Busenur Demirkan · ترخيص حر'},
+    e:{src:'assets/img/op.webp',cap:'علاج جذور وحشو عصب، من خدمات المركز المنشورة.',credit:'الصورة من Pexels · Busenur Demirkan · ترخيص حر'}
+  };
+  function focusKeys(){
+    var ks=[];
+    picked.forEach(function(p){ if(p.key&&ks.indexOf(p.key)<0) ks.push(p.key); });
+    return ks;
+  }
+  function applyFocus(){
+    var ks=focusKeys(), mainK=ks[0]||'';
+    for(var i=0;i<svcLis.length;i++){
+      var li=svcLis[i], k=li.getAttribute('data-k'), at=ks.indexOf(k);
+      li.style.order = at>-1 ? String(at) : String(20+i);
+      if(at>-1) li.setAttribute('data-on',''); else li.removeAttribute('data-on');
+    }
+    for(var j=0;j<creds.length;j++){
+      var cl=creds[j], c=cl.getAttribute('data-cred');
+      var lit = (c==='implant' && ks.indexOf('g')>-1) || (c==='digital' && (ks.indexOf('g')>-1 || ks.indexOf('v')>-1));
+      if(lit) cl.setAttribute('data-lit',''); else cl.removeAttribute('data-lit');
+    }
+    for(var f=0;f<faqItems.length;f++){
+      var dt=faqItems[f], fk=dt.getAttribute('data-k');
+      if(fk && fk===mainK){ dt.setAttribute('data-on',''); dt.open=true; }
+      else { dt.removeAttribute('data-on'); dt.open=false; }
+    }
+    if(bandEl){
+      var B=BANDS[mainK]||null;
+      if(B){
+        if(bandEl.getAttribute('src')!==B.src) bandEl.src=B.src;
+        if(bandCap) bandCap.textContent=B.cap;
+        if(bandCredit) bandCredit.textContent=B.credit;
+      } else {
+        if(bandEl.getAttribute('src')!=='assets/img/op.webp') bandEl.src='assets/img/op.webp';
+        if(bandCap) bandCap.textContent='زراعة رقمية وتخطيط جراحي بتقنيات رقمية.';
+        if(bandCredit) bandCredit.textContent='زي ما هو منشور على موقع المركز · الصورة من Pexels بترخيص حر';
+      }
+    }
+  }
+
+  /* ---------- 11. the page knows what is in front of it ---------- */
+  function detectEnv(){
+    var envEl=document.getElementById('env');
+    var net=navigator.connection||navigator.mozConnection||null;
+    var et=(net&&net.effectiveType)?String(net.effectiveType):'';
+    var save=!!(net&&net.saveData);
+    var slow=save||/slow-2g|(^|-)2g/.test(et);
+    if(slow){ d.setAttribute('data-net','slow');
+      if(bandEl){ bandEl.removeAttribute('src'); bandEl.setAttribute('data-dropped','1'); } }
+    var lang=(navigator.language||'ar').toLowerCase();
+    if(lang.indexOf('ar')!==0) d.setAttribute('data-lang','en');
+    var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(envEl){
+      var bits=[fine?'مؤشر دقيق':'لمس'];
+      bits.push(slow?('شبكة بطيئة'+(et?(' ('+et+')'):'')+(save?' · توفير بيانات':'')):'شبكة سريعة'+(et?(' ('+et+')'):''));
+      bits.push(rm?'حركة مخفّفة':'حركة عادية');
+      bits.push(lang.indexOf('ar')===0?'العربية':'English');
+      envEl.innerHTML='الصفحة قرأت جهازك: <b>'+bits.join('</b> · <b>')+'</b>، وبدأت من اللي يناسبه.';
+    }
+    return {slow:slow,rm:rm};
+  }
+
   /* boot: what was chosen last time comes back */
-  var restoredN=restore();
+  detectEnv();
+  var fromLink=parseLink();
+  if(fromLink) applyDoc(fromLink);
+  var restoredN=fromLink?0:restore();
   render();
   if(restoredN) setTimeout(function(){ backToast(restoredN); },700);
 

@@ -108,8 +108,14 @@ HEAD = '''<!doctype html>
 <meta property="og:title" content="مركز د. أرساني عطا الله — تجميل وزراعة الأسنان">
 <meta property="og:description" content="اضغط على السن اللي بيشغلك، وهتلاقي الخدمة المرتبطة بيه.">
 <meta property="og:type" content="website">
-<link rel="preload" href="assets/fonts/reem.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/alm.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function(){var d=document.documentElement,n=navigator.connection||null,et=(n&&n.effectiveType)||'',sv=!!(n&&n.saveData);
+var slow=sv||/slow-2g|(^|-)2g/.test(et);
+if(slow){d.setAttribute('data-net','slow');}
+else{['assets/fonts/reem.woff2','assets/fonts/alm.woff2'].forEach(function(h){
+var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='';l.href=h;document.head.appendChild(l);});}
+if(((navigator.language||'ar').toLowerCase().indexOf('ar'))!==0)d.setAttribute('data-lang','en');})();
+</script>
 <style>
 '''
 TAIL = '''

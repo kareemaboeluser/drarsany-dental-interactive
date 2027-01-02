@@ -1,3 +1,4 @@
+<a class="skip" href="#top">تخطَّ إلى المحتوى</a>
 <div class="strip">نسخة تجريبية غير رسمية</div>
 <div class="light" aria-hidden="true"></div>
 <div class="cur" aria-hidden="true"><span></span></div>
@@ -19,10 +20,17 @@
 </header>
 
 <main id="top">
+  <div class="docbar" id="docbar" hidden>
+    <div class="wrap">
+      <p class="db-t"><b>عرض الطبيب</b> · الخطة وصلت من رابط المريض</p>
+      <p class="db-s" id="db-sum"></p>
+    </div>
+  </div>
   <section class="hero" aria-labelledby="h1">
     <div class="wrap">
       <div class="hero-top">
         <p class="kick">مركز د. أرساني عطا الله · أسنان</p>
+        <p class="enlead" dir="ltr" lang="en">A demo page for a dental clinic in Egypt. The arch is the map: tap a tooth to see its service, build a plan, and send it to the clinic on WhatsApp.</p>
         <h1 id="h1">اضغط على السن <em>اللي بيشغلك</em>.</h1>
       </div>
       <div class="hero-bot">
@@ -48,12 +56,16 @@
           <button class="gapchip" type="button" aria-pressed="false" data-k="act" data-klabel="زراعة"><span class="dot" aria-hidden="true"></span> سن مفقود؟ <em>زراعة أو جسر</em></button>
           <section class="plan" id="plan" aria-labelledby="plan-h">
             <div class="plan-head">
-              <p class="plan-t" id="plan-h"><b id="pl-n">0</b> أسنان في الخطة</p>
+              <p class="plan-t" id="plan-h"><b id="pl-n">0</b> <span id="pl-label">أسنان في الخطة</span></p>
               <button class="plan-clear" id="pl-clear" type="button">امسح الخطة</button>
             </div>
             <ul class="plan-list" id="pl-list"></ul>
+            <p class="sr" id="pl-status" role="status" aria-live="polite"></p>
             <pre class="plan-msg" id="pl-msg" dir="rtl">الرسالة هتتكتب هنا لوحدها أول ما تختار سن.</pre>
-            <a class="btn plan-cta" id="pl-cta" href="#" target="_blank" rel="noopener" aria-disabled="true">ابعت الخطة على واتساب</a>
+            <div class="plan-acts">
+              <a class="btn plan-cta" id="pl-cta" href="#" target="_blank" rel="noopener" aria-disabled="true">ابعت الخطة على واتساب</a>
+              <button class="btn ghost plan-copy" id="pl-copy" type="button">انسخ رابط الخطة</button>
+            </div>
             <p class="plan-note">الرسالة بتتكتب بأسماء الأسنان والخدمة المرتبطة بكل سن. مفيش حاجة بتتبعت من غير ما تضغط.</p>
           </section>
           <div class="card" id="card" aria-live="polite">
@@ -82,33 +94,51 @@
         <p class="sec-sub">كل خدمة يعدّدها المركز على موقعه، بوصفها المنشور، من غير زيادة. اضغط أي خدمة تفتح سطرها في مكانه.</p>
       </div>
       <ul class="svc" id="svc">
-        <li><button aria-expanded="false"><span class="sn">01</span><span class="st">ابتسامة هوليوود والفينير</span><span class="plus" aria-hidden="true"></span></button>
+        <li data-k="v"><button aria-expanded="false"><span class="sn">01</span><span class="st">ابتسامة هوليوود والفينير</span><span class="plus" aria-hidden="true"></span></button>
           <div class="panel"><div class="panel-in">تصميم تجميلي للأسنان بيجمع بين التناسق والجمال والدقة الطبية، باستخدام تقنيات التجميل الرقمي اللي بيذكرها المركز. <a href="https://wa.me/201223000097" target="_blank" rel="noopener">اسأل عن الفينير على واتساب</a></div></div></li>
-        <li><button aria-expanded="false"><span class="sn">02</span><span class="st">زراعة الأسنان</span><span class="plus" aria-hidden="true"></span></button>
+        <li data-k="g"><button aria-expanded="false"><span class="sn">02</span><span class="st">زراعة الأسنان</span><span class="plus" aria-hidden="true"></span></button>
           <div class="panel"><div class="panel-in">زراعة رقمية ثلاثية الأبعاد لتخطيط دقيق وتركيب آمن، مع تعويضات ما بعد الزراعة واستعاضة الحالات المعقدة. <a href="https://wa.me/201223000097" target="_blank" rel="noopener">اسأل عن الزراعة</a></div></div></li>
         <li><button aria-expanded="false"><span class="sn">03</span><span class="st">تقويم الأسنان</span><span class="plus" aria-hidden="true"></span></button>
           <div class="panel"><div class="panel-in">التقويم ضمن قائمة خدمات المركز المنشورة. خطة التقويم بتتحدد بعد الفحص والتشخيص. <a href="https://wa.me/201223000097" target="_blank" rel="noopener">اسأل عن التقويم</a></div></div></li>
-        <li><button aria-expanded="false"><span class="sn">04</span><span class="st">علاج جذور الأسنان وحشو العصب</span><span class="plus" aria-hidden="true"></span></button>
+        <li data-k="e"><button aria-expanded="false"><span class="sn">04</span><span class="st">علاج جذور الأسنان وحشو العصب</span><span class="plus" aria-hidden="true"></span></button>
           <div class="panel"><div class="panel-in">علاج الجذور وحشو العصب، من الخدمات اللي بيعدّدها المركز على موقعه. <a href="https://wa.me/201223000097" target="_blank" rel="noopener">اسأل عن علاج الجذور</a></div></div></li>
-        <li><button aria-expanded="false"><span class="sn">05</span><span class="st">التركيبات الثابتة والجسور</span><span class="plus" aria-hidden="true"></span></button>
+        <li data-k="g"><button aria-expanded="false"><span class="sn">05</span><span class="st">التركيبات الثابتة والجسور</span><span class="plus" aria-hidden="true"></span></button>
           <div class="panel"><div class="panel-in">تركيبات الأسنان الثابتة والجسور لتعويض الأسنان المفقودة، ونوع التركيبة بيتحدد بعد الفحص. <a href="https://wa.me/201223000097" target="_blank" rel="noopener">اسأل عن التركيبات</a></div></div></li>
         <li><button aria-expanded="false"><span class="sn">06</span><span class="st">طب أسنان الأطفال</span><span class="plus" aria-hidden="true"></span></button>
           <div class="panel"><div class="panel-in">قسم لطب أسنان الأطفال داخل المركز. <a href="https://wa.me/201223000097" target="_blank" rel="noopener">اسأل عن مواعيد الأطفال</a></div></div></li>
         <li><button aria-expanded="false"><span class="sn">07</span><span class="st">تبييض الأسنان بالليزر</span><span class="plus" aria-hidden="true"></span></button>
           <div class="panel"><div class="panel-in">تبييض الأسنان بالليزر زي ما بيعدّه المركز في خدماته. <a href="https://wa.me/201223000097" target="_blank" rel="noopener">اسأل عن التبييض</a></div></div></li>
-        <li><button aria-expanded="false"><span class="sn">08</span><span class="st">الحشوات التجميلية</span><span class="plus" aria-hidden="true"></span></button>
+        <li data-k="f"><button aria-expanded="false"><span class="sn">08</span><span class="st">الحشوات التجميلية</span><span class="plus" aria-hidden="true"></span></button>
           <div class="panel"><div class="panel-in">حشوات تجميلية بتتختار بحسب الحالة بعد الكشف. <a href="https://wa.me/201223000097" target="_blank" rel="noopener">اسأل عن الحشوات</a></div></div></li>
       </ul>
     </div>
   </section>
 
+
+  <section class="sec" id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="n">04</span>
+        <h2 class="big" id="faq-h" data-force>أسئلة بتتغيّر مع اختيارك</h2>
+        <p class="sec-sub">السؤال اللي فوق هو سؤال السن اللي اخترته. مفيش سعر ولا مدة مواعيد منشورة على موقع المركز، فمفيش وعد بيها هنا.</p>
+      </div>
+      <div class="faq" id="faq-list">
+        <details data-k="v"><summary>الفينير بياخد كام زيارة؟</summary><p>المركز بيقول إن التصميم بيتم بتقنيات التجميل الرقمي، وعدد الزيارات بيتحدد بعد الكشف والتشخيص. مفيش رقم منشور، ومش هنخترع واحد.</p></details>
+        <details data-k="f"><summary>الحشوة التجميلية بتفضل قد إيه؟</summary><p>بيتحدد بحسب الحالة نفسها. الحشوة بتتختار بعد الكشف، ومفيش مدة مضمونة من غير فحص.</p></details>
+        <details data-k="e"><summary>علاج الجذور بياخد كام جلسة؟</summary><p>المركز بيعدّد الخدمة من غير عدد جلسات. العدد بيتحدد بعد الأشعة والكشف.</p></details>
+        <details data-k="g"><summary>الزراعة بتاخد قد إيه من التركيب للتركيبة؟</summary><p>الزراعة الرقمية ثلاثية الأبعاد بتتخطط قبل الجراحة، والمدة بتتحدد بعد التخطيط والكشف.</p></details>
+        <details data-k=""><summary>الكشف بكام؟</summary><p>السعر مش منشور على موقع المركز. الأنسب تسأل على واتساب أو بالتليفون على 0122 300 0097.</p></details>
+      </div>
+    </div>
+  </section>
+
   <figure class="band">
-    <img src="assets/img/op.webp" width="1280" height="720" alt="" loading="lazy" decoding="async" data-par data-k="14">
+    <img id="bandimg" src="assets/img/op.webp" width="1280" height="720" alt="" loading="lazy" decoding="async" data-par data-k="14">
     <div class="veil" aria-hidden="true"></div>
     <div class="glow" aria-hidden="true"></div>
     <figcaption class="cap"><div class="wrap">
-      <p data-force>زراعة رقمية وتخطيط جراحي بتقنيات رقمية.</p>
-      <span>زي ما هو منشور على موقع المركز · الصورة من Pexels بترخيص حر</span>
+      <p data-force id="bandcap">زراعة رقمية وتخطيط جراحي بتقنيات رقمية.</p>
+      <span id="bandcredit">زي ما هو منشور على موقع المركز · الصورة من Pexels بترخيص حر</span>
     </div></figcaption>
   </figure>
 
@@ -123,9 +153,9 @@
           <h3>د. أرساني عطا الله</h3>
           <p class="role">أخصائي تجميل وزراعة الأسنان</p>
           <ul>
-            <li><b>01</b><span>دبلوم متقدم في زراعة الأسنان من جامعة جوته، فرانكفورت، ألمانيا.</span></li>
-            <li><b>02</b><span>عضو الجمعية الألمانية لزراعة الأسنان (DGOI).</span></li>
-            <li><b>03</b><span>تخطيط جراحي وتصميم تجميلي بتقنيات رقمية.</span></li>
+            <li data-cred="implant"><b>01</b><span>دبلوم متقدم في زراعة الأسنان من جامعة جوته، فرانكفورت، ألمانيا.</span></li>
+            <li data-cred="implant"><b>02</b><span>عضو الجمعية الألمانية لزراعة الأسنان (DGOI).</span></li>
+            <li data-cred="digital"><b>03</b><span>تخطيط جراحي وتصميم تجميلي بتقنيات رقمية.</span></li>
           </ul>
         </div>
         <div class="monogram" aria-hidden="true"><span>AA</span><small>ARSANY ATALLAH</small></div>
@@ -192,6 +222,7 @@
 
 <footer class="ftr">
   <div class="wrap">
+    <p class="env" id="env" aria-live="polite"></p>
     <p>موقع تجريبي غير رسمي أُعدّ لعرض تصميم، وليس الموقع الرسمي للمركز. النصوص منشورة على موقع المركز، والصورة من Pexels بترخيص حر. <a href="https://drarsany.com" target="_blank" rel="noopener">الموقع الرسمي</a></p>
   </div>
 </footer>

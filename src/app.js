@@ -39,6 +39,16 @@
     P.idle=0; start();
   }
 
+  var forceEls=[].slice.call(document.querySelectorAll('[data-force]')),
+      archSvg=document.querySelector('[data-drag] svg'),
+      bandImg=document.querySelector('.band img'),
+      lastSv=99;
+  function paintForce(s){
+    var i,sk='skewY('+(s*1.5).toFixed(3)+'deg) scaleY('+(1+s*0.014).toFixed(4)+')';
+    for(i=0;i<forceEls.length;i++) forceEls[i].style.transform=sk;
+    if(archSvg) archSvg.style.transform='scaleY('+(1+s*0.022).toFixed(4)+') translateY('+(s*-5).toFixed(2)+'px)';
+    if(bandImg) bandImg.style.transform='translate3d(0,'+(s*14).toFixed(2)+'px,0) scale(1.06)';
+  }
   var raf=0, tickN=0;
   function tick(t){
     raf=0;
@@ -51,8 +61,6 @@
         el2.style.transform='translate3d('+(P.x+bx).toFixed(1)+'px,'+(P.y+by).toFixed(1)+'px,0)'; } }
       P.px=Math.max(-1,Math.min(1,(P.x/innerWidth-0.5)*2));
       P.py=Math.max(-1,Math.min(1,(P.y/innerHeight-0.5)*2));
-      root.setProperty('--px',P.px.toFixed(3));
-      root.setProperty('--py',P.py.toFixed(3));
       if(cur){
         cur.style.transform='translate3d('+P.x.toFixed(1)+'px,'+P.y.toFixed(1)+'px,0)';
       }
@@ -71,19 +79,19 @@
         el.style.transform='translate3d('+(P.px*k*-1).toFixed(2)+'px,'+(P.py*k*-1).toFixed(2)+'px,0)';
       }
     }
-    /* scroll velocity -> force, with settle */
+    /* scroll velocity -> force, with settle (written straight to the few elements) */
     var target=0;
     if(forceOn){
       var moving=Math.abs(sv)>0.02;
       if(!moving){ sv*=0.90; if(Math.abs(sv)<0.01) sv=0; }
       target=sv;
-      root.setProperty('--sv',target.toFixed(4));
+      if(target!==lastSv){ lastSv=target; paintForce(target); }
     }
     /* keep the loop alive only while something moves */
     var active=(light&&(Math.abs(P.tx-P.x)>0.3||Math.abs(P.ty-P.y)>0.3||Math.abs(P.vx)>0.2||Math.abs(P.vy)>0.2))||Math.abs(sv)>0.005;
     tickN++;
     if(active||tickN%30===0&&false){ if(!raf) raf=requestAnimationFrame(tick); }
-    else { P.idle++; if(P.idle<400){ if(!raf) raf=requestAnimationFrame(tick);} }
+    else { P.idle++; if(P.idle<60){ if(!raf) raf=requestAnimationFrame(tick);} }
   }
 
   if(light){ addEventListener('pointermove',onMove,{passive:true}); }
@@ -149,11 +157,14 @@
     if(tel) L.push('الموبايل: '+tel);
     if(note) L.push('ملاحظة: '+note);
     L.push('ممكن أعرف أقرب ميعاد كشف؟');
+    if(picked.length) L.push('خطة الأسنان: '+encodeLink());
     return L.join('\n');
   }
 
   function render(){
     var n=picked.length, msg=buildMsg();
+    var st=document.getElementById('pl-status');
+    if(st){ st.textContent = n ? ('الخطة فيها '+n+(n===1?' سن':' أسنان')+': '+picked.map(function(p){return p.label;}).join('، ')) : 'الخطة فاضية.'; }
     if(plN) plN.textContent=n;
     if(planEl){ if(n) planEl.setAttribute('data-has',''); else planEl.removeAttribute('data-has'); }
     if(plList){
@@ -178,6 +189,8 @@
     var href=WA+encodeURIComponent(msg);
     if(plCta){ if(n){ plCta.href=href; plCta.removeAttribute('aria-disabled'); } else { plCta.href='#'; plCta.setAttribute('aria-disabled','true'); } }
     if(cCTA&&n) cCTA.href=href;
+    if(docMode&&dbSum) dbSum.textContent=docSummary();
+    applyFocus();
     save();
   }
 
@@ -212,6 +225,7 @@
   /* ---- the page remembers ---- */
   var saveT=0;
   function save(){
+    if(docMode) return;
     clearTimeout(saveT);
     saveT=setTimeout(function(){
       try{
@@ -383,8 +397,144 @@
     });
   }
 
+  /* ---------- 9. the plan becomes a link, and the doctor opens it ---------- */
+  var plLabel=document.getElementById('pl-label'), plCopy=document.getElementById('pl-copy'),
+      docbar=document.getElementById('docbar'), dbSum=document.getElementById('db-sum');
+  var docMode=false;
+
+  function toothIndex(id){
+    var ts=document.querySelectorAll('.t');
+    for(var i=0;i<ts.length;i++){ if(ts[i].getAttribute('data-label')===id) return i; }
+    return -1;
+  }
+  function encodeLink(){
+    var parts=[];
+    picked.forEach(function(p){
+      if(p.id==='gap') parts.push('g');
+      else { var i=toothIndex(p.id); if(i>-1) parts.push(String(i)); }
+    });
+    return location.origin+location.pathname+'?d='+parts.join('.');
+  }
+  function parseLink(){
+    var q=null;
+    try{ q=new URLSearchParams(location.search).get('d'); }catch(_){ return null; }
+    if(!q) return null;
+    var out=[], ts=document.querySelectorAll('.t');
+    q.split(/[.\-,_]/).forEach(function(tok){
+      if(tok==='g'||tok==='G'){ out.push({id:'gap',label:'سن مفقود',key:'g'}); return; }
+      var i=parseInt(tok,10);
+      if(!isNaN(i)&&ts[i]){ var el=ts[i];
+        out.push({id:el.getAttribute('data-label'),label:el.getAttribute('data-label'),key:el.getAttribute('data-key')}); }
+    });
+    return out.length?out:null;
+  }
+  function docSummary(){
+    if(!picked.length) return 'الرابط مفيهوش أسنان.';
+    return picked.map(function(p){ return p.label+' — '+svcOf(p.key); }).join(' · ');
+  }
+  function applyDoc(list){
+    docMode=true;
+    d.setAttribute('data-doc','1');
+    list.forEach(function(p){
+      if(idx(p.id)>-1) return;
+      picked.push(p);
+      if(p.id==='gap'){ if(gapBtn) gapBtn.setAttribute('aria-pressed','true'); }
+      else { var el=toothEl(p.id); if(el) el.setAttribute('aria-pressed','true'); }
+    });
+    if(docbar) docbar.hidden=false;
+    if(plLabel) plLabel.textContent='أسنان في خطة المريض';
+    var hero=document.querySelector('.hero');
+    if(planEl&&hero&&hero.parentNode) hero.parentNode.insertBefore(planEl,hero);
+  }
+  if(plCopy){
+    plCopy.addEventListener('click',function(){
+      var link=encodeLink();
+      function done(){
+        plCopy.setAttribute('data-copied',''); plCopy.textContent='اتنسخ ✓';
+        setTimeout(function(){ plCopy.removeAttribute('data-copied'); plCopy.textContent='انسخ رابط الخطة'; },2400);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(link).then(done,function(){ done(); }); }
+      else { try{ var t=document.createElement('textarea'); t.value=link; t.style.position='fixed'; t.style.opacity='0';
+        document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); }catch(_){ done(); } }
+    });
+  }
+
+  /* ---------- 10. the whole page answers the choice ---------- */
+  var svcLis=[].slice.call(document.querySelectorAll('#svc li')),
+      creds=[].slice.call(document.querySelectorAll('.doc li[data-cred]')),
+      faqItems=[].slice.call(document.querySelectorAll('#faq-list details')),
+      bandEl=document.getElementById('bandimg'),
+      bandCap=document.getElementById('bandcap'),
+      bandCredit=document.getElementById('bandcredit');
+  var BANDS={
+    v:{src:'assets/img/op-smile.webp',cap:'فينير وتصميم ابتسامة بتقنيات رقمية.',credit:'الصورة من Pexels · Faisal Ghaffar · ترخيص حر'},
+    g:{src:'assets/img/op-clinic.webp',cap:'زراعة رقمية وتخطيط جراحي بتقنيات رقمية.',credit:'الصورة من Pexels · Daniel Frank · ترخيص حر'},
+    f:{src:'assets/img/op.webp',cap:'حشوات تجميلية بتتختار بحسب الحالة بعد الكشف.',credit:'الصورة من Pexels · Busenur Demirkan · ترخيص حر'},
+    e:{src:'assets/img/op.webp',cap:'علاج جذور وحشو عصب، من خدمات المركز المنشورة.',credit:'الصورة من Pexels · Busenur Demirkan · ترخيص حر'}
+  };
+  function focusKeys(){
+    var ks=[];
+    picked.forEach(function(p){ if(p.key&&ks.indexOf(p.key)<0) ks.push(p.key); });
+    return ks;
+  }
+  function applyFocus(){
+    var ks=focusKeys(), mainK=ks[0]||'';
+    for(var i=0;i<svcLis.length;i++){
+      var li=svcLis[i], k=li.getAttribute('data-k'), at=ks.indexOf(k);
+      li.style.order = at>-1 ? String(at) : String(20+i);
+      if(at>-1) li.setAttribute('data-on',''); else li.removeAttribute('data-on');
+    }
+    for(var j=0;j<creds.length;j++){
+      var cl=creds[j], c=cl.getAttribute('data-cred');
+      var lit = (c==='implant' && ks.indexOf('g')>-1) || (c==='digital' && (ks.indexOf('g')>-1 || ks.indexOf('v')>-1));
+      if(lit) cl.setAttribute('data-lit',''); else cl.removeAttribute('data-lit');
+    }
+    for(var f=0;f<faqItems.length;f++){
+      var dt=faqItems[f], fk=dt.getAttribute('data-k');
+      if(fk && fk===mainK){ dt.setAttribute('data-on',''); dt.open=true; }
+      else { dt.removeAttribute('data-on'); dt.open=false; }
+    }
+    if(bandEl){
+      var B=BANDS[mainK]||null;
+      if(B){
+        if(bandEl.getAttribute('src')!==B.src) bandEl.src=B.src;
+        if(bandCap) bandCap.textContent=B.cap;
+        if(bandCredit) bandCredit.textContent=B.credit;
+      } else {
+        if(bandEl.getAttribute('src')!=='assets/img/op.webp') bandEl.src='assets/img/op.webp';
+        if(bandCap) bandCap.textContent='زراعة رقمية وتخطيط جراحي بتقنيات رقمية.';
+        if(bandCredit) bandCredit.textContent='زي ما هو منشور على موقع المركز · الصورة من Pexels بترخيص حر';
+      }
+    }
+  }
+
+  /* ---------- 11. the page knows what is in front of it ---------- */
+  function detectEnv(){
+    var envEl=document.getElementById('env');
+    var net=navigator.connection||navigator.mozConnection||null;
+    var et=(net&&net.effectiveType)?String(net.effectiveType):'';
+    var save=!!(net&&net.saveData);
+    var slow=save||/slow-2g|(^|-)2g/.test(et);
+    if(slow){ d.setAttribute('data-net','slow');
+      if(bandEl){ bandEl.removeAttribute('src'); bandEl.setAttribute('data-dropped','1'); } }
+    var lang=(navigator.language||'ar').toLowerCase();
+    if(lang.indexOf('ar')!==0) d.setAttribute('data-lang','en');
+    var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(envEl){
+      var bits=[fine?'مؤشر دقيق':'لمس'];
+      bits.push(slow?('شبكة بطيئة'+(et?(' ('+et+')'):'')+(save?' · توفير بيانات':'')):'شبكة سريعة'+(et?(' ('+et+')'):''));
+      bits.push(rm?'حركة مخفّفة':'حركة عادية');
+      bits.push(lang.indexOf('ar')===0?'العربية':'English');
+      envEl.innerHTML='الصفحة قرأت جهازك: <b>'+bits.join('</b> · <b>')+'</b>، وبدأت من اللي يناسبه.';
+    }
+    return {slow:slow,rm:rm};
+  }
+
   /* boot: what was chosen last time comes back */
-  var restoredN=restore();
+  detectEnv();
+  var fromLink=parseLink();
+  if(fromLink) applyDoc(fromLink);
+  var restoredN=fromLink?0:restore();
   render();
   if(restoredN) setTimeout(function(){ backToast(restoredN); },700);
 
